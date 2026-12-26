@@ -1,0 +1,7 @@
+<article class="content-card video-card" data-item data-search="{{ include.item.title | append: ' ' | append: include.item.excerpt | append: ' ' | append: include.item.topic | append: ' ' | append: include.item.series | append: ' ' | append: include.item.sources | append: ' ' | append: include.item.reading | append: ' ' | append: include.item.chapters | escape }}" data-topic="{{ include.item.topic | escape }}">
+<a class="card-link" href="{{ include.item.url | relative_url }}">
+<div class="thumbnail"><img src="https://i.ytimg.com/vi/{{ include.item.youtube_id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true">▶</span>{% if include.item.duration %}<span class="duration">{{ include.item.duration }}</span>{% endif %}</div>
+<div class="meta">{{ include.item.topic | escape }}{% if include.item.series %} · {{ include.item.series | escape }}{% endif %}</div>
+<h3>{{ include.item.title | escape }}</h3><p>{{ include.item.excerpt | escape }}</p>
+<span class="card-more">Video & resources <span aria-hidden="true">↗</span></span>
+</a></article>
