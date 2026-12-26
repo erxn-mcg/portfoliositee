@@ -1,10 +1,13 @@
-title: Erin Meryl McGurk
+title: Erin Meryl
 url: https://erinmerylstudy.com
 baseurl: ""
 collections:
   notes:
     output: true
     permalink: /blog/:name/
+  videos:
+    output: true
+    permalink: /library/:name/
 defaults:
   - scope:
       path: ""
@@ -12,5 +15,11 @@ defaults:
     values:
       layout: note
       kind: Note
+  - scope:
+      path: ""
+      type: videos
+    values:
+      layout: video
 exclude:
   - BLOG-GUIDE.md
+  - _templates
