@@ -1,38 +1,17 @@
-# Add a note to the Pinboard
+# Publish on erinmerylstudy.com
 
-Keep adding ordinary HTML files to this repository. GitHub Pages builds the note pages and updates the Pinboard automatically. No admin, password, CMS, or separate hosting is needed.
+The website uses GitHub Pages' built-in Jekyll build. The Writing and Library pages, search, SEO metadata, sitemap and RSS automatically update from files.
 
-## Add your first note
+## Add writing
+Copy `_templates/note.html` into `_notes/my-article.html`. Edit its front matter and body. Use a unique descriptive slug; keep it unchanged after sharing. Optional cover images go in `images/notes/`. A note appears at `/blog/my-article/`. 
 
-1. Open [`_templates/note.html`](_templates/note.html) and copy its contents.
-2. In GitHub, choose **Add file → Create new file**. Name it `_notes/my-new-thought.html` (use lowercase words separated by hyphens).
-3. Paste the template and change the title, date, topic, and short introduction at the top. Keep the two `---` lines: they mark the information used on your card.
-4. Replace the paragraphs below the second `---` with your writing. Each paragraph goes between `<p>` and `</p>`.
-5. Commit the file to the branch used by GitHub Pages. Once publishing finishes, your note will appear at `/blog/my-new-thought/` and on the Pinboard, newest first.
+## Add a video
+Copy `_templates/video.md` into `_videos/my-video.md`, then fill in the title, date, topic, excerpt, YouTube video ID and duration. Add chapters, sources and further reading as applicable. Use accurate titles and DOI links. Never label a source as referenced if it wasn't used. A video appears at `/library/my-video/`.
 
-You do not need to edit `blog/index.html` or `blog/notes.json`. New topics become filter buttons automatically. Keep a note's filename unchanged after sharing its link.
+For each video, put the permanent companion link in its description. If you have a transcript or additional notes, add them below the closing front matter separator.
 
-## Add pictures
+## Hero portrait
+The hero image is currently `images/erin-portrait.jpg`. Upload the preferred original image to `images/erin-hero.webp` and update the hero image path, dimensions and any desired CSS crop in `index.html`. Preserve the original photo.
 
-Upload your images using **Add file → Upload files** in `images/notes/`.
-
-For a cover image on the card and at the top of the note, change the template's two image lines:
-
-```yaml
-image: "/images/notes/my-photo.jpg"
-image_alt: "A short description of the photo"
-```
-
-To put more images within your writing, use the optional `<figure>` example in the template. JPG, PNG, WebP, and GIF covers work. Leave `image: ""` for a text-only note.
-
-## Write and edit
-
-Use `<strong>bold text</strong>`, `<em>italic text</em>`, `<h2>A heading</h2>`, and `<a href="https://example.com">link text</a>` as needed. Write `&amp;` for an ampersand in HTML text. Keep quoted titles and introductions on one line; escape double quotes inside them as `\"`.
-
-To edit a note, open its file in `_notes`, use the pencil button, and commit the changes. To remove it from the blog, delete that file and commit. Files and their history in this public repository are public; keep private drafts elsewhere.
-
-## One-time publishing check
-
-This uses GitHub Pages' built-in Jekyll support. In **Repository Settings → Pages**, use **Deploy from a branch**, with the production branch and **/(root)** selected. If it is already configured this way, leave it as it is. Keep the existing custom domain and HTTPS settings. No extra account or package installation is needed to write notes.
-
-The existing PR is a draft. Merging it into the publishing branch will update the live site. The template in `_templates` is excluded from publication, so no sample writing appears on the blog.
+## Search Console
+Verify the domain through Google Search Console and submit `https://erinmerylstudy.com/sitemap.xml` and `https://erinmerylstudy.com/video-sitemap.xml`.
