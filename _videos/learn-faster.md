@@ -18,5 +18,3 @@ chapters:
   - {time: "22:48", seconds: 1368, title: "Go and learn"}
 ---
 What does it mean to actually learn something? This lecture follows the process of acquiring information, understanding it, remembering it and applying it to unfamiliar problems. It also explores how to check your own understanding.
-
-Use the chapter links below to move through each stage.
