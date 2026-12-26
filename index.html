@@ -8,12 +8,12 @@ seo_description: "Erin Meryl (@erinmerylstudy) explores intellectual curiosity, 
 <div class="hero-copy">
 <h1>ERIN<br>MERYL<span class="star">*</span></h1>
 <p>Hi, I'm Erin. I make videos and write about the things I'm curious about — from psychology and philosophy to learning, technology and everything in between.</p>
-<div class="hero-actions"><a class="button dark" href="{{ '/library/' | relative_url }}">Explore the library <span>↗</span></a><a class="button" href="{{ '/blog/' | relative_url }}">Read my writing <span>↗</span></a></div>
+<div class="hero-actions"><a class="button dark" href="{{ '/library/' | relative_url }}">Watch my videos <span>↗</span></a><a class="button" href="{{ '/blog/' | relative_url }}">Read my writing <span>↗</span></a></div>
 <div class="hero-social"><a href="https://www.instagram.com/erinmerylstudy/">Instagram</a><a href="https://www.youtube.com/@erinmerylstudy">YouTube</a><a href="https://erinmerylstudy.substack.com">Substack</a></div>
 </div>
 <div class="hero-image"><img src="{{ '/images/erin-portrait.jpg' | relative_url }}" alt="Erin Meryl" width="3952" height="5928" fetchpriority="high"></div>
 </section>
-<section class="section container recent"><div class="section-heading"><h2>Latest videos<span class="star">*</span></h2><a class="text-link" href="{{ '/library/' | relative_url }}">View the library ↗</a></div>
+<section class="section container recent"><div class="section-heading"><h2>Latest videos<span class="star">*</span></h2><a class="text-link" href="{{ '/library/' | relative_url }}">All videos ↗</a></div>
 <div class="content-grid">{% assign videos = site.videos | sort: "date" | reverse %}{% for video in videos limit: 3 %}{% include video-card.html item=video %}{% endfor %}</div></section>
 <section class="section container"><div class="section-heading"><h2>Writing<span class="star">*</span></h2><a class="text-link" href="{{ '/blog/' | relative_url }}">All writing ↗</a></div>
 {% assign notes = site.notes | sort: "date" | reverse %}{% if notes.size > 0 %}<div class="content-grid">{% for note in notes limit: 3 %}{% include note-card.html item=note %}{% endfor %}</div>{% else %}<p class="soft-text">Essays and observations on the things I'm curious about.</p><a class="text-link" href="https://erinmerylstudy.substack.com">Read more on Substack ↗</a>{% endif %}</section>
