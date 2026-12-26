@@ -1,11 +1,11 @@
 ---
 layout: base
-title: The Library
+title: Videos
 seo_description: "Explore Erin Meryl's educational videos, lecture notes, academic references and further reading."
 ---
-<main id="main" class="container"><section class="page-intro"><h1>The library<span class="star">*</span></h1><p>Find my videos, the research behind them and things worth reading next.</p></section>
+<main id="main" class="container"><section class="page-intro"><h1>Videos<span class="star">*</span></h1><p>Find my videos, the research behind them and things worth reading next.</p></section>
 <section class="catalogue" data-catalogue>
-<div class="catalogue-tools"><label class="search-label">Search the library<input type="search" placeholder="Find a video, topic or source…" data-search-input></label><label class="search-label">Topic<select data-topic-select><option value="">All topics</option></select></label></div>
+<div class="catalogue-tools"><label class="search-label">Search videos<input type="search" placeholder="Find a video, topic or source…" data-search-input></label><label class="search-label">Topic<select data-topic-select><option value="">All topics</option></select></label></div>
 <p class="results" data-results aria-live="polite"></p>
 {% assign videos = site.videos | sort: "date" | reverse %}<div class="content-grid">{% for video in videos %}{% include video-card.html item=video %}{% endfor %}</div>
 <p class="empty-state" data-no-results hidden>No videos match your search. Try a different keyword.</p>
