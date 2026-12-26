@@ -1,0 +1,21 @@
+---
+layout: base
+title: Search
+seo_description: "Search Erin Meryl's videos, writing and research references."
+---
+<main id="main" class="search-page">
+  <h1>Search<span class="star">*</span></h1>
+  <section data-catalogue>
+    <input type="search" id="global-search" aria-label="Search videos, writing and sources" class="site-search-input" placeholder="Find a video, article or source…" data-search-input>
+    <p class="results" data-results aria-live="polite"></p>
+    {% assign items = site.videos | concat: site.notes | sort: "date" | reverse %}
+    {% for item in items %}
+      {% capture search_text %}{{ item.title }} {{ item.excerpt }} {{ item.topic }} {{ item.series }} {{ item.content | strip_html }} {% for source in item.sources %}{{ source.author }} {{ source.year }} {{ source.title }} {{ source.url }} {{ source.note }} {% endfor %}{% for source in item.reading %}{{ source.title }} {{ source.author }} {{ source.note }} {{ source.url }} {% endfor %}{% endcapture %}
+      <a class="search-result" data-item data-search="{{ search_text | normalize_whitespace | escape }}" href="{{ item.url | relative_url }}">
+        <h2>{{ item.title | escape }} <span class="search-result-type">{% if item.youtube_id %}Video{% else %}Writing{% endif %} ↗</span></h2>
+        <p>{{ item.excerpt | strip_html | escape }}</p>
+      </a>
+    {% endfor %}
+    <p class="empty-state" data-no-results hidden>No results. Try a different keyword.</p>
+  </section>
+</main>
