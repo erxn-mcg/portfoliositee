@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://erinmerylstudy.com/sitemap.xml
+Sitemap: https://erinmerylstudy.com/video-sitemap.xml

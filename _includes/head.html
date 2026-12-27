@@ -1,0 +1,26 @@
+{% assign description = page.seo_description | default: page.excerpt | default: "Discover Erin Meryl's videos, writing and research on learning, psychology, philosophy and curiosity." | strip_html | normalize_whitespace | truncate: 160 %}
+{% assign title = page.title | default: "Erin Meryl" %}
+{% assign canonical = page.url | absolute_url %}
+{% assign image = page.image | default: "/images/erin-portrait.jpg" %}
+{% if page.youtube_id %}{% assign image = "https://i.ytimg.com/vi/" | append: page.youtube_id | append: "/hqdefault.jpg" %}{% endif %}
+{% unless image contains "://" %}{% assign image = image | absolute_url %}{% endunless %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.url == "/" %}Erin Meryl | Writer, Creator & Founder{% else %}{{ title | escape }} | Erin Meryl{% endif %}</title>
+<meta name="description" content="{{ description | escape }}">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg?v=2' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="Erin Meryl — Writing" href="{{ '/feed.xml' | absolute_url }}">
+<meta property="og:type" content="{% if page.collection == 'notes' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ image | escape }}">
+<meta property="og:site_name" content="Erin Meryl">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://erinmerylstudy.com/#erin","name":"Erin Meryl","alternateName":["Erin Meryl McGurk","erinmerylstudy"],"url":"https://erinmerylstudy.com/","image":"{{ '/images/erin-portrait.jpg' | absolute_url }}","sameAs":["https://www.instagram.com/erinmerylstudy/","https://www.youtube.com/@erinmerylstudy","https://www.tiktok.com/@erinmerylstudy","https://www.linkedin.com/in/erin-mcgurk/","https://erinmerylstudy.substack.com"]}</script>
+{% if page.url == "/" or page.url == "/about/" %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@id":"https://erinmerylstudy.com/#erin"}}</script>{% endif %}
+{% if page.collection == 'notes' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | jsonify }},"description":{{ description | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"image":{{ image | jsonify }},"author":{"@id":"https://erinmerylstudy.com/#erin","@type":"Person","name":"Erin Meryl","url":"https://erinmerylstudy.com/about/"},"mainEntityOfPage":{{ canonical | jsonify }}}</script>{% endif %}
+{% if page.youtube_id %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":{{ title | jsonify }},"description":{{ description | jsonify }},"thumbnailUrl":[{{ image | jsonify }}],"uploadDate":{{ page.date | date: "%Y-%m-%d" | jsonify }},"embedUrl":"https://www.youtube-nocookie.com/embed/{{ page.youtube_id }}","duration":{{ page.duration_iso | jsonify }},"author":{"@id":"https://erinmerylstudy.com/#erin"},"mainEntityOfPage":{{ canonical | jsonify }}}</script>{% endif %}

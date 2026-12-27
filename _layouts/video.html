@@ -1,0 +1,24 @@
+---
+layout: base
+---
+<main id="main" class="video-page-simple">
+  <a class="back" href="{{ '/library/' | relative_url }}">← All videos</a>
+  <h1>{{ page.title | escape }}<span class="star">*</span></h1>
+  <p class="video-date">{{ page.date | date: "%-d %B %Y" }}</p>
+  <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube_id }}" title="{{ page.title | escape }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <p class="watch-link"><a href="https://www.youtube.com/watch?v={{ page.youtube_id }}">Watch on YouTube ↗</a></p>
+  <article class="prose video-notes">
+    {% assign plain_notes = content | strip_html | strip %}{% if plain_notes != '' %}<h2>Notes</h2>{{ content }}{% elsif page.excerpt and page.excerpt != '' %}<h2>Notes</h2><p>{{ page.excerpt | escape }}</p>{% endif %}
+    {% if page.sources.size > 0 or page.reading.size > 0 %}
+    <h2>Sources &amp; further reading</h2>
+    <ul class="source-list">
+      {% for source in page.sources %}
+      <li><a href="{{ source.url | escape }}">{% if source.author %}{{ source.author | escape }}{% if source.year %} ({{ source.year }}){% endif %}. {% endif %}{{ source.title | escape }}. ↗</a>{% if source.note %}<p>{{ source.note | escape }}</p>{% endif %}</li>
+      {% endfor %}
+      {% for source in page.reading %}
+      <li><a href="{{ source.url | escape }}">{{ source.title | escape }} ↗</a>{% if source.note %}<p>{{ source.note | escape }}</p>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </article>
+</main>

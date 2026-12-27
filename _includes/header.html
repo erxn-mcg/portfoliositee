@@ -1,0 +1,14 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-left">
+      <a href="{{ '/library/' | relative_url }}" {% if page.url contains '/library/' or page.url contains '/topics/' %}aria-current="page"{% endif %}>Videos</a>
+      <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Writing</a>
+    </div>
+    <a class="wordmark nav-brand" href="{{ '/' | relative_url }}" aria-label="Erin Meryl home">ERIN MERYL<span class="star">*</span></a>
+    <div class="nav-right">
+      <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
+      <a class="nav-search" href="{{ '/search/' | relative_url }}" aria-label="Search videos, writing and sources" {% if page.url == '/search/' %}aria-current="page"{% endif %}><span class="search-icon" aria-hidden="true"></span></a>
+    </div>
+  </nav>
+</header>

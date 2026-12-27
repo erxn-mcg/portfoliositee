@@ -1,7 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{ page.excerpt | strip_html | escape }}"><title>{{ page.title | escape }} · Erin Meryl McGurk</title><link rel="canonical" href="{{ page.url | absolute_url }}"><link rel="stylesheet" href="{{ '/blog/styles.css' | relative_url }}"></head>
-<body><header><a class="brand" href="{{ '/' | relative_url }}">ERIN MERYL<br>McGURK<span>*</span></a><nav><a href="{{ '/blog/' | relative_url }}">notes and thoughts</a></nav></header>
-<main class="reading"><a class="back" href="{{ '/blog/' | relative_url }}">← Back to the Pinboard</a><p class="eyebrow">{{ page.topic | escape }} / {{ page.kind | default: 'Note' | escape }} / {{ page.date | date: '%-d %b %Y' }}</p><h1>{{ page.title | escape }}</h1><p class="excerpt">{{ page.excerpt | escape }}</p>
-{% if page.image and page.image != '' %}<img class="article-cover" src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}">{% endif %}
-<div class="note-content">{{ content }}</div></main>
-<footer><span>© {{ site.time | date: '%Y' }} Erin Meryl McGurk</span><a href="{{ '/blog/' | relative_url }}">Back to the Pinboard ↗</a></footer></body></html>
+---
+layout: base
+---
+<main id="main" class="reading"><a class="back" href="{{ '/blog/' | relative_url }}">← All writing</a><div class="meta">{{ page.topic | escape }} · {{ page.date | date: '%-d %B %Y' }}</div><h1>{{ page.title | escape }}<span class="star">*</span></h1><p class="byline">By Erin Meryl</p>{% if page.excerpt and page.excerpt != "" %}<p class="lead">{{ page.excerpt | escape }}</p>{% endif %}{% if page.image and page.image != '' %}<img class="article-cover" src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}">{% endif %}<article class="prose">{{ content }}</article><a class="button" href="{{ '/blog/' | relative_url }}">More writing ↗</a></main>

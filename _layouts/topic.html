@@ -1,0 +1,6 @@
+---
+layout: base
+---
+<main id="main" class="container"><a class="back" href="{{ '/library/' | relative_url }}">← The library</a><section class="page-intro"><h1>{{ page.title | escape }}<span class="star">*</span></h1><p>{{ page.seo_description | escape }}</p></section>
+<section class="section"><h2>Videos</h2><div class="content-grid">{% assign videos = site.videos | where: "topic", page.topic | sort: "date" | reverse %}{% for video in videos %}{% include video-card.html item=video %}{% endfor %}</div></section>
+{% assign notes = site.notes | where: "topic", page.topic | sort: "date" | reverse %}{% if notes.size > 0 %}<section class="section"><h2>Writing</h2><div class="content-grid">{% for note in notes %}{% include note-card.html item=note %}{% endfor %}</div></section>{% endif %}</main>

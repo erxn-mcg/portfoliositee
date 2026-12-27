@@ -1,0 +1,9 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign paths = "/,/blog/,/library/,/about/,/topics/learning/,/topics/psychology/" | split: "," %}{% for path in paths %}<url><loc>{{ path | absolute_url | xml_escape }}</loc></url>{% endfor %}
+{% for note in site.notes %}<url><loc>{{ note.url | absolute_url | xml_escape }}</loc><lastmod>{{ note.date | date: "%Y-%m-%d" }}</lastmod></url>{% endfor %}
+{% for video in site.videos %}<url><loc>{{ video.url | absolute_url | xml_escape }}</loc><lastmod>{{ video.date | date: "%Y-%m-%d" }}</lastmod></url>{% endfor %}
+</urlset>
